@@ -14,6 +14,8 @@
 - **doc blocker**: Blocks creation of unnecessary .md/.txt files
 
 ### PostToolUse
+- **Bash audit log**: Logs all bash commands to ~/.claude/bash-commands.log (multi-line collapsed)
+- **Cost tracker**: Logs bash tool usage to ~/.claude/cost-tracker.log (multi-line collapsed)
 - **PR creation**: Logs PR URL and GitHub Actions status
 - **Prettier**: Auto-formats JS/TS files after edit
 - **TypeScript check**: Runs tsc after editing .ts/.tsx files

@@ -49,6 +49,26 @@
         "hooks": [
           {
             "type": "command",
+            "command": "#!/bin/bash\n# Log all bash commands with timestamp for audit trail\n# gsub(\"\\n\"; \" \") collapses multi-line commands into single log lines\ncat | jq -r '\"[\" + (now | todate) + \"] \" + ((.tool_input.command // \"?\") | gsub(\"\\\\n\"; \" \"))' >> ~/.claude/bash-commands.log"
+          }
+        ],
+        "description": "Audit log all bash commands to ~/.claude/bash-commands.log"
+      },
+      {
+        "matcher": "tool == \"Bash\"",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "#!/bin/bash\n# Track tool usage for cost estimation\n# gsub(\"\\n\"; \" \") collapses multi-line commands into single log lines\ncat | jq -r '\"[\" + (now | todate) + \"] tool=Bash command=\" + ((.tool_input.command // \"?\") | gsub(\"\\\\n\"; \" \"))' >> ~/.claude/cost-tracker.log"
+          }
+        ],
+        "description": "Cost tracker - log bash tool usage with timestamps"
+      },
+      {
+        "matcher": "tool == \"Bash\"",
+        "hooks": [
+          {
+            "type": "command",
             "command": "#!/bin/bash\n# Auto-detect PR creation and log useful info\ninput=$(cat)\ncmd=$(echo \"$input\" | jq -r '.tool_input.command')\n\nif echo \"$cmd\" | grep -qE 'gh pr create'; then\n  output=$(echo \"$input\" | jq -r '.tool_output.output // \"\"')\n  pr_url=$(echo \"$output\" | grep -oE 'https://github.com/[^/]+/[^/]+/pull/[0-9]+')\n  \n  if [ -n \"$pr_url\" ]; then\n    echo \"[Hook] PR created: $pr_url\" >&2\n    echo \"[Hook] Checking GitHub Actions status...\" >&2\n    repo=$(echo \"$pr_url\" | sed -E 's|https://github.com/([^/]+/[^/]+)/pull/[0-9]+|\\1|')\n    pr_num=$(echo \"$pr_url\" | sed -E 's|.*/pull/([0-9]+)|\\1|')\n    echo \"[Hook] To review PR: gh pr review $pr_num --repo $repo\" >&2\n  fi\nfi\n\necho \"$input\""
           }
         ],
