@@ -37,6 +37,9 @@ const LEGACY_COMPAT_BASE_MODULE_IDS_BY_TARGET = Object.freeze({
   ],
 });
 const LEGACY_LANGUAGE_ALIAS_TO_CANONICAL = Object.freeze({
+  csharp: 'csharp',
+  'c#': 'csharp',
+  dotnet: 'csharp',
   go: 'go',
   golang: 'go',
   java: 'java',
@@ -49,6 +52,7 @@ const LEGACY_LANGUAGE_ALIAS_TO_CANONICAL = Object.freeze({
   typescript: 'typescript',
 });
 const LEGACY_LANGUAGE_EXTRA_MODULE_IDS = Object.freeze({
+  csharp: ['framework-language'],
   go: ['framework-language'],
   java: ['framework-language'],
   perl: [],
